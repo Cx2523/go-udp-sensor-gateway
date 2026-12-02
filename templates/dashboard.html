@@ -162,6 +162,24 @@
             {{template "metric-status" .Light}}
         </section>
 
+        <div class="metric">
+            <div class="metric-label">
+                <svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10c1.2-1.8 3.2-1.8 4.4 0s3.2 1.8 4.4 0 3.2-1.8 4.4 0 3.2 1.8 4.4 0"/>
+                    <path d="M5 14c1.2-1.8 3.2-1.8 4.4 0s3.2 1.8 4.4 0 3.2-1.8 4.4 0"/>
+                    <path d="M7 18c1-.9 2.2-.9 3.2 0s2.2.9 3.2 0 2.2-.9 3.2 0"/>
+                </svg>
+                VOC Index
+            </div>
+            <div class="metric-value">
+                {{if .VocIndex.ReceivedAt.IsZero}}
+                    —
+                {{else}}
+                    {{printf "%.0f" .VocIndex.Value}}
+                {{end}}
+            </div>
+            {{template "metric-status" .VocIndex}}
+        </div>
     </div>
 
 </article>

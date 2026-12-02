@@ -134,10 +134,12 @@ func main() {
 		latestSensorReading_Temp, _ := getLastSensorReading(db, "node-177", "temp_f")
 		latestSensorReading_Humidity, _ := getLastSensorReading(db, "node-177", "humidity")
 		latestSensorReading_Light, _ := getLastSensorReading(db, "node-177", "lux")
+		latestSensorReading_VOC, _ := getLastSensorReading(db, "node-177", "voc_index")
 
 		temp, _ := strconv.ParseFloat(latestSensorReading_Temp.Value, 64)
 		humidity, _ := strconv.ParseFloat(latestSensorReading_Humidity.Value, 64)
 		light, _ := strconv.ParseFloat(latestSensorReading_Light.Value, 64)
+		voc, _ := strconv.ParseFloat(latestSensorReading_VOC.Value, 64)
 
 		node177data := SensorNodeData{
 			NodeID: latestSensorReading_Temp.NodeId,
@@ -156,13 +158,22 @@ func main() {
 				ReceivedAt: latestSensorReading_Light.ReceivedAt,
 				IsStale:    latestSensorReading_Light.IsStale,
 			},
+			VocIndex: MetricData{
+				Value:      voc,
+				ReceivedAt: latestSensorReading_VOC.ReceivedAt,
+				IsStale:    latestSensorReading_VOC.IsStale,
+			},
 		}
 
 		latestSensorReading_Temp, _ = getLastSensorReading(db, "node-178", "temp_f")
 		latestSensorReading_Humidity, _ = getLastSensorReading(db, "node-178", "humidity")
+		latestSensorReading_Light, _ = getLastSensorReading(db, "node-178", "lux")
+		latestSensorReading_VOC, _ = getLastSensorReading(db, "node-178", "voc_index")
 
 		temp, _ = strconv.ParseFloat(latestSensorReading_Temp.Value, 64)
 		humidity, _ = strconv.ParseFloat(latestSensorReading_Humidity.Value, 64)
+		light, _ = strconv.ParseFloat(latestSensorReading_Light.Value, 64)
+		voc, _ = strconv.ParseFloat(latestSensorReading_VOC.Value, 64)
 
 		node178data := SensorNodeData{
 			NodeID: latestSensorReading_Temp.NodeId,
@@ -175,6 +186,16 @@ func main() {
 				Value:      humidity,
 				ReceivedAt: latestSensorReading_Humidity.ReceivedAt,
 				IsStale:    latestSensorReading_Humidity.IsStale,
+			},
+			Light: MetricData{
+				Value:      light,
+				ReceivedAt: latestSensorReading_Light.ReceivedAt,
+				IsStale:    latestSensorReading_Light.IsStale,
+			},
+			VocIndex: MetricData{
+				Value:      voc,
+				ReceivedAt: latestSensorReading_VOC.ReceivedAt,
+				IsStale:    latestSensorReading_VOC.IsStale,
 			},
 		}
 
@@ -559,6 +580,7 @@ type SensorNodeData struct {
 	Temperature MetricData
 	Humidity    MetricData
 	Light       MetricData
+	VocIndex    MetricData
 }
 
 type DashboardData struct {
